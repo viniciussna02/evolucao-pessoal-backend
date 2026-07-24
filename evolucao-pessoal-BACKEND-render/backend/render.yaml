@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: evolucao-pessoal-backend
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DB_PATH
+        value: /var/data/app.db
+    disk:
+      name: evolucao-pessoal-disk
+      mountPath: /var/data
+      sizeGB: 1
